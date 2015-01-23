@@ -1,11 +1,11 @@
-# build all for device
+# Build all for device
 amigomake --all -a armv7 -a arm64 ios -v 8.1
 
-# build for device
+# Build for device
 amigomake  -a armv7 -a arm64 ios -v 8.1
 
-# clean
+# Clean all
 amigomake --all -a armv7 -a arm64 clean ios -v 8.1
 
-# build for simulator
+# Build for simulator
 amigomake --all  -a i386  ios -v 8.1
