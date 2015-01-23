@@ -1,3 +1,6 @@
+# Introduction
+When building for a new arquitecture always CLEAN before.
+
 # Build all for device
 amigomake --all -a armv7 -a arm64 ios -v 8.1
 
