@@ -31,27 +31,7 @@ For Android in particular this made my life a lot easier. I could now integrate 
 * Easily Extensible
 
 ---
-
-### Usage:
-With Amigomake it becomes simple to quickly compile the same code for multiple platforms.
-Syntax: 
-``` bash
-amigomake [flags] [action] {android,ios,x86} [platform-flags]
-```
-Examples:
-``` bash
-# Build for IOS7:
-amigomake ios -v 7.0
-# Build for iOS7 simulator:
-amigomake ios -v 7.0 --sim
-# Build for Android SDK version 14:
-amigomake android -n ~/android-ndk/ -v 14
-# Build for x86:
-amigomake x86
-# Call the clean action for the x86 target:
-amigomake clean x86
-```
-    
+   
 ### Samples:
 #### AmigoMakefile
 The following would allow the user to build a static library from all C/C++ files (recursively located) in the directory where the makefile is placed.
