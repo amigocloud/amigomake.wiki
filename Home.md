@@ -100,7 +100,7 @@ class LibPNG(ExternalCPackage):
 
 The following would the need to be added to the makefile:
 ``` python
-png = LibPNG("1.2.50", params.rootdir)
+png = LibPNG("1.2.53", params.rootdir)
 png.set_install_dir(platform, package.install_dir(platform))
 package.set_deps([png])
 ``` 
