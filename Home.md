@@ -50,6 +50,41 @@ def clean(platform, params):
 ```
 
 There are two actions supported in this example: **build**, and **clean**
+
+Another more complex multi-platform example with libpng as a dependency and support for the **--all** flag:
+```python
+from cpackage import CPackage
+from ios_platform import IOSPlatform
+from x86_platform import X86Platform
+from android_platform import AndroidPlatform
+import packages
+
+def configure(params):
+	pass
+
+def init(platform, params):
+	global package
+
+	installdir = "../external/install/" + platform.unique_name() + "/"
+
+	png = packages.Png("1.2.53", params.rootdir)
+	png.set_install_dir(platform, installdir)
+
+	lib_type = CPackage.SHARED_LIB
+	if isinstance(platform, IOSPlatform):
+		lib_type = CPackage.STATIC_LIB
+
+	package = CPackage('./', lib_type, 'TestPackage')
+	package.set_deps([png])
+
+def build(platform, params):
+	package.should_build_deps(params.all)
+	package.build(platform)
+
+def clean(platform, params):
+	package.clean(platform, params.all)
+```
+
 #### External Library
 ``` python
 from external_cpackage import ExternalCPackage
