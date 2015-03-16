@@ -5,7 +5,7 @@ In recent past, each library I added came with *baggage*. Since I was building f
 
 I began looking at the tools that were available and stumbled upon [cmoss](https://github.com/mevansam/cmoss), a collection of scripts for building various open source libraries for iOS and Android. It was a good start, but it needed a bit of tweaking and it was a hassle to add libraries not on the list, and also maintaining a collection of bash scripts is not the most elegant solution. This was when the idea for AmigoMake was born. 
 ### What is AmigoMake:
-[AmigoMake](https://github.com/schernetsky/amigomake) is the build system we use here at [AmigoCloud](http://www.amigocloud.com), both for external libraries and our own code. When I began writing AmigoMake the initial idea was just to automate and manage external libraries, but then it became clear how I could integrate the system with our own code as well. 
+[AmigoMake](https://github.com/amigocloud/amigomake) is the build system we use here at [AmigoCloud](http://www.amigocloud.com), both for external libraries and our own code. When I began writing AmigoMake the initial idea was just to automate and manage external libraries, but then it became clear how I could integrate the system with our own code as well. 
 
 Before, I had makefiles in multiple directories that explicitly defined all the source files. Adding or removing files in our code base was a tad annoying. I thought about how I never had this issue with my Java code: just add a new class and the IDE handles it. I wanted AmigoMake to work in a similar fashion: I only want one makefile where I specify dependencies and build parameters and not list all the files in a directory that end in .c or .cpp. AmigoMake will find the source files and build a header dependency tree, and then it will call clang/gcc for you with the correct flags. In fact, there's no need to stick to the *include*/*src* directories. AmigoMake will correctly resolve regardless of the directory structure, and additionally has an option to export all the headers.  
 
@@ -33,7 +33,7 @@ For Android in particular this made my life a lot easier. I could now integrate 
 ---
    
 ### Samples:
-#### [Writing an AmigoMakefile](https://github.com/schernetsky/amigomake/wiki/Writing-an-AmigoMakefile)
+#### [Writing an AmigoMakefile](https://github.com/amigocloud/amigomake/wiki/Writing-an-AmigoMakefile)
 The following would allow the user to build a static library from all C/C++ files (recursively located) in the directory where the makefile is placed.
 
 ``` python
